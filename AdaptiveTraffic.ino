@@ -47,8 +47,8 @@ const int SENSOR_FAULT_TIME = 30000;
 const int BUTTON_FAULT_TIME = 20000;
 
 // Wi-Fi ve MQTT ayarlari
-const char* ssid = "Muharrem Emre Beyazıt";
-const char* password = "AsAs1818";
+const char* ssid = "YOUR_WIFI_NAME";
+const char* password = "YOUR_WIFI_PASSWORD";
 const char* mqttServer = "broker.hivemq.com";
 
 WiFiClient wifiClient;
