@@ -122,10 +122,6 @@ Possible `state` values: `START_RED`, `A_GREEN`, `A_YELLOW`, `B_GREEN`, `B_YELLO
 
 > The public HiveMQ broker is open to everyone, so do not publish anything sensitive on it.
 
-## OLED Display
-
-The display shows the project title, current state, remaining seconds, vehicle counts for A and B, pedestrian status, and a fault or "system OK" line. The on-screen labels are currently in Turkish (`Kalan` = remaining, `Yaya` = pedestrian, `GECIS` = crossing, `BEKLIYOR` = waiting, `YOK` = none, `HATA` = error).
-
 ## How It Works
 
 - A hardware timer fires every 20 ms and wakes `trafficTask`, which reads inputs, runs the safety check, advances the FSM, and writes the latest status to a queue.
