@@ -687,18 +687,18 @@ void oledTask(void *parameter) {
       display.println("ADAPTIVE TRAFFIC");
       display.println(stateName(report.state));
       if (report.safetyFault) {
-        display.println("Sure: --");
+        display.println("Time: --");
       } else {
-        display.printf("Kalan: %lu sn\n", (report.remainingMs + 999UL) / 1000UL);
+        display.printf("Time left: %lu sn\n", (report.remainingMs + 999UL) / 1000UL);
       }
       display.printf("A: %lu\n", report.countA);
       display.printf("B: %lu\n", report.countB);
-      display.printf("Yaya: %s\n", report.state == PED_WALK ? "GECIS" :
-                     (report.pedRequest ? "BEKLIYOR" : "YOK"));
-      if (report.safetyFault) display.println("HATA: GUVENLIK");
-      else if (report.sensorAFault || report.sensorBFault) display.println("HATA: SENSOR");
-      else if (report.button1Fault || report.button2Fault) display.println("HATA: BUTON");
-      else display.println("Sistem: OK");
+      display.printf("Pedestrian: %s\n", report.state == PED_WALK ? "CROSSING" :
+                     (report.pedRequest ? "WAITING" : "NONE"));
+      if (report.safetyFault) display.println("FAULT: SAFETY");
+      else if (report.sensorAFault || report.sensorBFault) display.println("FAULT: SENSOR");
+      else if (report.button1Fault || report.button2Fault) display.println("FAULT: BUTTON");
+      else display.println("System: OK");
       display.display();
     }
     vTaskDelay(pdMS_TO_TICKS(250));
